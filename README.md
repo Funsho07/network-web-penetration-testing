@@ -1,22 +1,101 @@
-# Part A — Network and Service Assessment
+# Network and Web Penetration Testing
 
-This section documents the network and service assessment of two intentionally vulnerable lab targets.
+**Cybersecurity Capstone Project | Practical Security Assessment**
 
-## Scope
+## Project Overview
+
+This project documents a hands-on security assessment conducted in an isolated VirtualBox lab environment. It covers network reconnaissance, service enumeration, vulnerability assessment, security configuration reviews, and web application security testing.
+
+The project is divided into two parts:
+
+- **Part A — Network and Service Assessment:** Assessment of vulnerable Linux systems, exposed services, and potential security weaknesses.
+- **Part B — Web Application Assessment:** Security testing of a web application, including access control, input handling, authentication, and file upload functionality.
+
+## Lab Environment
+
+| Component | Purpose |
+|---|---|
+| Kali Linux | Security assessment workstation |
+| pfSense | Network firewall |
+| VulnHub Basic Pentesting: 1 | Primary assessment target |
+| Metasploitable 2 | Reference vulnerable target |
+| VirtualBox | Lab virtualisation |
+| Burp Suite | Web application testing |
+
+## Part A — Network and Service Assessment
+
+**Targets assessed**
+
 - VulnHub Basic Pentesting: 1 — `192.168.56.104`
 - Metasploitable 2 — `192.168.56.103`
-- Assessment workstation: Kali Linux
-- Network: isolated VirtualBox lab network (`192.168.56.0/24`)
 
-## Contents
-- `network-assessment-report.md` — assessment narrative and conclusions
-- `service-inventory.md` — observed service and port inventory
-- `vulnerability-assessment.md` — evidence-led vulnerability review
-- `remediation-plan.md` — proposed remediation and retest steps
-- `evidence/` — add the numbered screenshots listed in the report
+**Tools:** Nmap, Linux command-line utilities, package inspection and service configuration checks.
 
-## Evidence handling
-Copy the corresponding screenshots into `evidence/` using the filenames listed in the report. Review screenshots for credentials, tokens, personal information, or other sensitive content before publishing this repository.
+### Key findings
 
-## Assessment limitation
-This is a controlled lab assessment. Findings describe reachability from the Kali assessment host on the internal lab network; they do not establish internet exposure. The ProFTPD finding is classified as suspected exposure, not confirmed compromise.
+- Three open TCP ports identified on VulnHub Basic Pentesting: 1.
+- Thirty open TCP ports identified on Metasploitable 2.
+- ProFTPD 1.3.3c identified on the VulnHub target, requiring further provenance and integrity verification.
+- SSH package reviewed against CVE-2016-6210.
+- Apache packages reviewed against CVE-2017-9798 and CVE-2019-0211.
+- SSH and HTTP listening interfaces and internal network reachability examined.
+
+### Assessment evidence
+
+### 1. Target connectivity
+![Target connectivity](Evidence%20part%20A/01-Target-Connectivity.png)
+
+### 2. Full TCP port scan
+![Full TCP scan](Evidence%20part%20A/02-full-tcp-port-scan.png.png)
+
+### 3. ProFTPD version confirmation
+![ProFTPD version](Evidence%20part%20A/03-proftpd-version-confirmation.png)
+
+### 4. ProFTPD package ownership
+![ProFTPD ownership](Evidence%20part%20A/04-proftpd-package-ownership.png)
+
+### 5. Metasploitable service inventory
+![Service inventory](Evidence%20part%20A/05-metasploitable-service-inventory.png)
+
+### 6. Metasploitable full TCP scan
+![TCP scan 1](Evidence%20part%20A/06-metasploitable-full-tcp-scan-1.png)
+
+![TCP scan 2](Evidence%20part%20A/07-metasploitable-full-tcp-scan-2.png)
+
+### 7. SSH package verification
+![SSH package](Evidence%20part%20A/08-openssh-package-version.png)
+
+### 8. Apache package verification
+![Apache package](Evidence%20part%20A/09-apache-package-version.png)
+
+### 9. Apache MPM configuration
+![Apache MPM](Evidence%20part%20A/10-apache-mpm-configuration.png)
+
+### 10. Apache loaded modules
+![Apache modules](Evidence%20part%20A/11-apache-loaded-modules.png)
+
+### 11. SSH and HTTP listening interfaces
+![Listening interfaces](Evidence%20part%20A/12-ssh-http-listening-interfaces.png)
+
+### 12. SSH and HTTP network reachability
+![Network reachability](Evidence%20part%20A/13-ssh-http-network-reachability.png)
+
+## Detailed Part A documentation
+
+- [Network Assessment Report](network-assessment-report.md)
+- [Service Inventory](service-inventory.md)
+- [Vulnerability Assessment](vulnerability-assessment.md)
+- [Remediation Plan](remediation-plan.md)
+- [Part A Evidence](Evidence%20part%20A/)
+
+## Part B — Web Application Assessment
+
+*Coming soon — practical assessment and findings will be documented here.*
+
+## Final Submission
+
+The completed Part A and Part B assessments will be consolidated into a final capstone report.
+
+---
+
+**Disclaimer:** All testing was conducted within an isolated, controlled lab environment against intentionally vulnerable systems. The findings are for educational and defensive security purposes.
