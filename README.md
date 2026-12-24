@@ -88,13 +88,35 @@ The project is divided into two parts:
 - [Remediation Plan](remediation-plan.md)
 - [Part A Evidence](Evidence%20part%20A/)
 
-## Part B — Web Application Assessment
 
-*Coming soon — practical assessment and findings will be documented here.*
+## Part B – Web Application Security Assessment
 
-## Final Submission
+A hands-on security assessment of the TCM Specialty Coffee Review application using Burp Suite Community Edition.
 
-The completed Part A and Part B assessments will be consolidated into a final capstone report.
+**Assessment coverage:**
+- Application mapping and HTTP traffic analysis.
+- Authentication and access-control testing.
+- Reflected XSS and stored HTML injection.
+- SQL injection testing and database input handling.
+- Password policy and session-cookie security.
+- Remediation recommendations.
+
+### Part B – Project Evidence
+
+The Part B folder contains the full visual assessment, including screenshots of the application, Burp Suite traffic analysis, testing activities and security findings.
+
+[View Part B Assessment and Evidence](Part%20B%20-%20Web%20Application%20Assessment/README.md)
+
+---
+
+## Project Status
+
+| Project component | Status |
+|---|---|
+| Part A – Network and Service Assessment | Completed |
+| Part B – Web Application Assessment | Completed |
+| Evidence documentation | Published |
+| Combined instructor submission | Prepared separately |
 
 ---
 
